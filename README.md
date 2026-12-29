@@ -8,6 +8,8 @@ A complete, CPU-only academic neural machine translation (NMT) project that tran
 >
 > The original dataset does not include verified provenance, license, or citation metadata. To avoid redistributing material with unclear rights, the dataset, derived vocabularies, processed splits, trained checkpoints, and corpus-bearing research artifacts are **not included** in this public release. Only the original code, configurations, safe public documentation, and aggregate evaluation metrics are included; see [`LICENSE`](LICENSE) for the code/documentation license scope. A fresh clone requires approved copies of the model assets described in [Installation](#installation), or a legally obtained dataset prepared as described in [Dataset Information and Redistribution Status](#dataset-information-and-redistribution-status), before training, evaluation, or translation can run.
 
+![English-Urdu Translator Demo](assets/screenshots/translator-demo.png)
+
 ---
 
 ## Overview
