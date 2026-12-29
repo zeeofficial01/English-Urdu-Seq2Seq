@@ -1,0 +1,7 @@
+# Optional development tooling (not installed in the current environment).
+# Install after requirements.txt if linting and tests are needed:
+#   pip install -r requirements-dev.txt
+
+-r requirements.txt
+pytest
+ruff

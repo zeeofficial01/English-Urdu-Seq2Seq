@@ -1,0 +1,42 @@
+# Phase 8 configuration for the CPU-only English-to-Urdu Seq2Seq LSTM model.
+# Paths are relative to the project root.
+# Hyperparameters follow the Phase 8 specification; they are not tuned yet
+# because no model training has been performed at this stage.
+
+seed: 42
+device: cpu
+
+data:
+  processed_dir: data/processed
+  tokenized_train: data/processed/tokenized_train.jsonl
+  tokenized_validation: data/processed/tokenized_validation.jsonl
+  tokenized_test: data/processed/tokenized_test.jsonl
+  vocab_en: data/processed/vocab_en.json
+  vocab_ur: data/processed/vocab_ur.json
+  batch_size: 16
+  num_workers: 0
+  shuffle_train: true
+
+special_tokens:
+  pad_id: 0
+  unk_id: 1
+  sos_id: 2
+  eos_id: 3
+
+model:
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.1
+  attention: bahdanau
+  attention_dim: 256
+
+training:
+  optimizer: adam
+  learning_rate: 0.001
+  teacher_forcing_ratio: 0.5
+  gradient_clip_norm: 1.0
+  planned_epochs: 30
+
+inference:
+  max_decode_steps: 60

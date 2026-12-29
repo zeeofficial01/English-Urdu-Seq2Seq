@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local tool caches, temporary files, logs, and editor state
+.cache/
+.tmp/
+.idea/
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code (keep shared project settings, ignore local state)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+
+# Data: keep directory placeholders; never commit corpus files
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Model checkpoints and weights
+*.pt
+*.pth
+checkpoints/*
+!checkpoints/.gitkeep
+
+# Generated outputs
+outputs/logs/*
+!outputs/logs/.gitkeep
+outputs/metrics/*
+!outputs/metrics/.gitkeep
+outputs/figures/*
+!outputs/figures/.gitkeep
+outputs/predictions/*
+!outputs/predictions/.gitkeep
+
+# Local-only corpus-bearing result artifacts
+results/test_predictions.csv
+results/translation_examples.txt
+
+# Reports: allowlist public-safe documentation; all other reports remain local-only
+reports/*
+!reports/README.md
+!reports/curated_dataset_report.md
+!reports/training_report.md
+
+# Scripts: allowlist public-safe scripts; corpus-bearing and local-only helpers remain private
+scripts/*
+!scripts/build_curated_dataset.py
+!scripts/create_unique_training_corpus.py
+!scripts/evaluate_test.py
+!scripts/prepare_final_cleanup_preview.py
+!scripts/run_translation_app.py
+!scripts/verify_environment.py
+!scripts/verify_phase10.py
+
+# Operating system files
+.DS_Store
+Thumbs.db

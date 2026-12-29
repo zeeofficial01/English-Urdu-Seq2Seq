@@ -1,0 +1,559 @@
+{
+  "phase": "Phase 10 — Final Model Evaluation",
+  "generated_at_utc": "2026-12-28T13:33:36.557138+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.16.0+cpu",
+    "torch_cuda_available": false,
+    "sacrebleu": "2.6.0",
+    "device": "cpu",
+    "cpu_only_execution": true,
+    "torch_num_threads": 2,
+    "seed": 42
+  },
+  "checkpoint": {
+    "path": "checkpoints/best_model.pt",
+    "sha256": "0ac812b8e212203e9c8ee78ce836eab5b3c9ceb67fb05d320f0049fd77388dcd",
+    "epoch": 4,
+    "best_val_loss": 1.9081165060416874,
+    "metrics_epoch": 4,
+    "validation_epoch4_loss": 1.9081165060416874,
+    "validation_epoch4_accuracy_pct": 65.54991991457555,
+    "model_config": {
+      "embedding_dim": 128,
+      "hidden_dim": 256,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "attention": "bahdanau",
+      "attention_dim": 256
+    },
+    "training_config": {
+      "epochs": 1,
+      "optimizer": "adam",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0,
+      "gradient_clip_norm": 1.0,
+      "early_stopping_patience": 3,
+      "teacher_forcing": {
+        "schedule": "linear",
+        "start_ratio": 1.0,
+        "end_ratio": 0.5,
+        "decay_epochs": 10
+      },
+      "memory_sample_interval_batches": 10
+    },
+    "special_tokens": {
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "<SOS>": 2,
+      "<EOS>": 3
+    },
+    "vocab_sizes": {
+      "en": 5093,
+      "ur": 4960
+    },
+    "total_parameters": 5015264,
+    "optimizer_step_in_file": [
+      4764
+    ],
+    "state_dict_checksum": "168ec7b55d8ed96f0e608c891b6a5cb6bc4ae1f8c9e016ee563859f4a6596386",
+    "file_unchanged": true
+  },
+  "vocabulary": {
+    "en": {
+      "path": "data/processed/vocab_en.json",
+      "vocabulary_size": 5093,
+      "reserved_tokens": {
+        "<PAD>": 0,
+        "<UNK>": 1,
+        "<SOS>": 2,
+        "<EOS>": 3
+      },
+      "trained_on_split": "train",
+      "trained_on_rows": 19046
+    },
+    "ur": {
+      "path": "data/processed/vocab_ur.json",
+      "vocabulary_size": 4960,
+      "reserved_tokens": {
+        "<PAD>": 0,
+        "<UNK>": 1,
+        "<SOS>": 2,
+        "<EOS>": 3
+      },
+      "trained_on_split": "train",
+      "trained_on_rows": 19046
+    }
+  },
+  "test_data": {
+    "split_csv": "data/processed/splits/test.csv",
+    "tokenized_jsonl": "data/processed/tokenized_test.jsonl",
+    "sha256": {
+      "split_csv": "30ffd8202cb4608df106b4eebc215c9aa8967cbca088c82ca155bf2b0a7ba922",
+      "tokenized_jsonl": "60cfade070d8bc92dd915a76c2969086b613cb2cd04fb89526215acb01c7d780",
+      "vocab_en": "faaa794511c6c09425403b4a7203a3af43ae91ac3de8f50eb4d4c7a9367aef9f",
+      "vocab_ur": "a72ee9ad719ed2288bc5d5ec25ae3997edc9f5572900d195caa958caf78e7ffe"
+    },
+    "records": 2380,
+    "source_tokens": 9576,
+    "target_ids_including_sos_eos": 17333,
+    "reference_tokens_excluding_sos_eos": 12573,
+    "teacher_forced_valid_target_tokens": 14953,
+    "source_length": {
+      "count": 2380,
+      "min": 1.0,
+      "max": 16.0,
+      "mean": 4.023529411764706,
+      "median": 4.0,
+      "std": 1.1317945802238247,
+      "p10": 3.0,
+      "p25": 3.0,
+      "p75": 5.0,
+      "p90": 5.0
+    },
+    "reference_length": {
+      "count": 2380,
+      "min": 1.0,
+      "max": 17.0,
+      "mean": 5.282773109243697,
+      "median": 5.0,
+      "std": 1.7410869899300776,
+      "p10": 3.0,
+      "p25": 4.0,
+      "p75": 6.0,
+      "p90": 7.0
+    },
+    "reference_length_buckets": {
+      "short_1_to_5": 1387,
+      "medium_6_to_9": 949,
+      "long_10_plus": 44
+    },
+    "source_unk_tokens": 286,
+    "source_unk_token_rate_pct": 2.9866332497911445,
+    "source_unk_sentences": 264,
+    "source_unk_sentence_rate_pct": 11.092436974789916,
+    "reference_unk_tokens": 262,
+    "reference_unk_token_rate_pct": 2.083830430287123,
+    "reference_unk_sentences": 239,
+    "reference_unk_sentence_rate_pct": 10.042016806722689
+  },
+  "teacher_forced_diagnostic": {
+    "description": "Model in eval() mode, torch.no_grad(), full teacher forcing (teacher_forcing_ratio=1.0), CrossEntropyLoss(ignore_index=0) over all non-padding shifted target tokens (EOS included, PAD excluded).",
+    "criterion": "CrossEntropyLoss(ignore_index=0)",
+    "teacher_forcing_ratio": 1.0,
+    "batches": 149,
+    "valid_target_tokens": 14953,
+    "loss": 1.8865734222604464,
+    "perplexity": 6.596725715766176,
+    "token_accuracy": 0.6563231458570187,
+    "token_accuracy_pct": 65.63231458570186,
+    "correct_tokens": 9814,
+    "duration_seconds": 14.191721256000164,
+    "per_sentence_token_accuracy_pct": {
+      "count": 2380,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 66.02844739294319,
+      "median": 66.66666666666667,
+      "std": 22.989996447363975,
+      "p10": 33.333333333333336,
+      "p25": 50.0,
+      "p75": 83.33333333333333,
+      "p90": 100.0
+    }
+  },
+  "autoregressive_translation": {
+    "description": "Greedy autoregressive decoding (argmax at every decoder step, starting from SOS, stopping at EOS or max_steps). No teacher forcing.",
+    "decoding": "greedy",
+    "max_decode_steps": 60,
+    "batch_size": 16,
+    "duration_seconds": 11.787499828998989,
+    "hypotheses_with_empty_text": 0,
+    "corpus_bleu": {
+      "score": 30.995719815096624,
+      "signature": "nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0",
+      "tool": "sacrebleu",
+      "version": "2.6.0",
+      "references": "urdu_normalized (one reference per hypothesis, test.csv order)",
+      "reproducibility_check": "identical on immediate recomputation"
+    },
+    "corpus_chrf": {
+      "score": 49.20391032857014,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+      "tool": "sacrebleu",
+      "version": "2.6.0",
+      "references": "urdu_normalized (one reference per hypothesis, test.csv order)",
+      "reproducibility_check": "identical on immediate recomputation"
+    },
+    "sentence_chrf": {
+      "count": 2380,
+      "min": 0.0,
+      "max": 100.0,
+      "mean": 49.63033893803979,
+      "median": 43.790692894654086,
+      "std": 30.455580979043773,
+      "p10": 13.333547028851019,
+      "p25": 23.417315404240455,
+      "p75": 71.35454212292152,
+      "p90": 100.0
+    },
+    "token_f1": {
+      "count": 2380,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.6125373518391314,
+      "median": 0.6153846153846154,
+      "std": 0.27579830507136516,
+      "p10": 0.22222222222222224,
+      "p25": 0.42857142857142855,
+      "p75": 0.8333333333333334,
+      "p90": 1.0
+    },
+    "classification": {
+      "definition": {
+        "correct": "Predicted token sequence exactly equals reference token sequence (excluding SOS/EOS/PAD).",
+        "partial": "Not exact match and multiset token F1 >= 0.30.",
+        "incorrect": "Not exact match and multiset token F1 < 0.30."
+      },
+      "correct": {
+        "count": 343,
+        "pct": 14.411764705882353
+      },
+      "partial": {
+        "count": 1692,
+        "pct": 71.09243697478992
+      },
+      "incorrect": {
+        "count": 345,
+        "pct": 14.495798319327731
+      },
+      "by_length_bucket": {
+        "short": {
+          "correct": {
+            "count": 268,
+            "pct": 19.32227829848594
+          },
+          "partial": {
+            "count": 877,
+            "pct": 63.229992790194665
+          },
+          "incorrect": {
+            "count": 242,
+            "pct": 17.447728911319395
+          }
+        },
+        "medium": {
+          "correct": {
+            "count": 75,
+            "pct": 7.903055848261328
+          },
+          "partial": {
+            "count": 783,
+            "pct": 82.50790305584826
+          },
+          "incorrect": {
+            "count": 91,
+            "pct": 9.58904109589041
+          }
+        },
+        "long": {
+          "correct": {
+            "count": 0,
+            "pct": 0.0
+          },
+          "partial": {
+            "count": 32,
+            "pct": 72.72727272727273
+          },
+          "incorrect": {
+            "count": 12,
+            "pct": 27.272727272727273
+          }
+        }
+      }
+    },
+    "lengths": {
+      "predicted_display_tokens": {
+        "count": 2380,
+        "min": 1.0,
+        "max": 21.0,
+        "mean": 5.050420168067227,
+        "median": 5.0,
+        "std": 1.6285206954139602,
+        "p10": 3.0,
+        "p25": 4.0,
+        "p75": 6.0,
+        "p90": 7.0
+      },
+      "generated_steps_before_eos": {
+        "count": 2380,
+        "min": 1.0,
+        "max": 21.0,
+        "mean": 5.050420168067227,
+        "median": 5.0,
+        "std": 1.6285206954139602,
+        "p10": 3.0,
+        "p25": 4.0,
+        "p75": 6.0,
+        "p90": 7.0
+      },
+      "reference_tokens": {
+        "count": 2380,
+        "min": 1.0,
+        "max": 17.0,
+        "mean": 5.282773109243697,
+        "median": 5.0,
+        "std": 1.7410869899300776,
+        "p10": 3.0,
+        "p25": 4.0,
+        "p75": 6.0,
+        "p90": 7.0
+      },
+      "length_ratio_mean": 0.9888904554691752,
+      "length_ratio_median": 1.0,
+      "shorter_than_reference": {
+        "count": 857,
+        "pct": 36.00840336134454
+      },
+      "equal_to_reference": {
+        "count": 972,
+        "pct": 40.84033613445378
+      },
+      "longer_than_reference": {
+        "count": 551,
+        "pct": 23.15126050420168
+      }
+    },
+    "error_analysis": {
+      "emitted_eos": {
+        "count": 2380,
+        "pct": 100.0
+      },
+      "premature_eos_shorter_than_reference": {
+        "count": 857,
+        "pct": 36.00840336134454
+      },
+      "empty_prediction_eos_first": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "max_length_reached_no_eos": {
+        "count": 0,
+        "pct": 0.0
+      },
+      "predicted_unk": {
+        "tokens": 0,
+        "sentences": 0,
+        "sentence_pct": 0.0
+      },
+      "predicted_pad_tokens": 0,
+      "predicted_sos_tokens": 0,
+      "source_unk": {
+        "tokens": 286,
+        "sentences": 264,
+        "sentence_pct": 11.092436974789916
+      },
+      "reference_unk": {
+        "tokens": 262,
+        "sentences": 239,
+        "sentence_pct": 10.042016806722689
+      },
+      "adjacent_repeated_words": {
+        "occurrences": 260,
+        "sentences": 249,
+        "sentence_pct": 10.46218487394958,
+        "sentences_with_any_word_repeated_3plus": 17
+      }
+    }
+  },
+  "resources": {
+    "process_peak_rss_mb": 400.21484375,
+    "resource_peak_rss_mb": 400.21484375,
+    "system_available_start_mb": 1365.265625,
+    "system_available_end_mb": 1392.546875,
+    "min_system_available_mb": 1358.2109375,
+    "system_total_mb": 7816.86328125
+  },
+  "translation_examples": {
+    "path": "results/translation_examples.txt",
+    "primary_count": 45,
+    "primary_original_line_ids": [
+      21,
+      25,
+      550,
+      5900,
+      5946,
+      6486,
+      11216,
+      11565,
+      12127,
+      16832,
+      17346,
+      18433,
+      23827,
+      24464,
+      24517,
+      17,
+      226,
+      273,
+      5387,
+      5464,
+      6430,
+      11673,
+      12125,
+      12857,
+      16771,
+      17584,
+      18043,
+      23873,
+      24450,
+      24484,
+      37,
+      305,
+      512,
+      961,
+      1007,
+      1218,
+      1787,
+      4254,
+      7808,
+      8196,
+      9092,
+      14966,
+      18019,
+      21425,
+      24296
+    ],
+    "bucket_summaries": [
+      {
+        "bucket": "short",
+        "available": 1387,
+        "selected": 15,
+        "selected_classification_counts": {
+          "partial": 5,
+          "correct": 5,
+          "incorrect": 5
+        },
+        "available_classification_counts": {
+          "partial": 877,
+          "correct": 268,
+          "incorrect": 242
+        }
+      },
+      {
+        "bucket": "medium",
+        "available": 949,
+        "selected": 15,
+        "selected_classification_counts": {
+          "partial": 5,
+          "correct": 5,
+          "incorrect": 5
+        },
+        "available_classification_counts": {
+          "partial": 783,
+          "correct": 75,
+          "incorrect": 91
+        }
+      },
+      {
+        "bucket": "long",
+        "available": 44,
+        "selected": 15,
+        "selected_classification_counts": {
+          "partial": 9,
+          "incorrect": 6
+        },
+        "available_classification_counts": {
+          "partial": 32,
+          "incorrect": 12
+        }
+      }
+    ],
+    "error_focus": {
+      "predicted_unk": {
+        "matches": 0,
+        "selected_original_line_ids": []
+      },
+      "source_unk": {
+        "matches": 264,
+        "selected_original_line_ids": [
+          263,
+          11254,
+          24241
+        ]
+      },
+      "repeated_words": {
+        "matches": 249,
+        "selected_original_line_ids": [
+          39,
+          11862,
+          24236
+        ]
+      },
+      "premature_eos": {
+        "matches": 857,
+        "selected_original_line_ids": [
+          20,
+          13155,
+          24496
+        ]
+      },
+      "empty_prediction": {
+        "matches": 0,
+        "selected_original_line_ids": []
+      },
+      "max_length": {
+        "matches": 0,
+        "selected_original_line_ids": []
+      }
+    },
+    "total_examples_printed": 54
+  },
+  "validation": {
+    "checkpoint_is_epoch_4_best": true,
+    "epoch4_best_val_loss": 1.9081165060416874,
+    "test_records_evaluated": 2380,
+    "expected_test_records": 2380,
+    "train_or_optimizer_updates": false,
+    "model_weights_unchanged": true,
+    "model_state_dict_checksum_before": "168ec7b55d8ed96f0e608c891b6a5cb6bc4ae1f8c9e016ee563859f4a6596386",
+    "model_state_dict_checksum_after": "168ec7b55d8ed96f0e608c891b6a5cb6bc4ae1f8c9e016ee563859f4a6596386",
+    "gradients_created": false,
+    "model_eval_mode": true,
+    "torch_no_grad_used": true,
+    "cuda_available": false,
+    "device": "cpu",
+    "test_used_for_model_selection": false,
+    "data_and_checkpoint_hashes_unchanged": true,
+    "input_hashes_before": {
+      "data/processed/splits/test.csv": "30ffd8202cb4608df106b4eebc215c9aa8967cbca088c82ca155bf2b0a7ba922",
+      "data/processed/tokenized_test.jsonl": "60cfade070d8bc92dd915a76c2969086b613cb2cd04fb89526215acb01c7d780",
+      "data/processed/vocab_en.json": "faaa794511c6c09425403b4a7203a3af43ae91ac3de8f50eb4d4c7a9367aef9f",
+      "data/processed/vocab_ur.json": "a72ee9ad719ed2288bc5d5ec25ae3997edc9f5572900d195caa958caf78e7ffe",
+      "checkpoints/best_model.pt": "0ac812b8e212203e9c8ee78ce836eab5b3c9ceb67fb05d320f0049fd77388dcd",
+      "checkpoints/last_model.pt": "329ff6744bce0460d8fef2f1e03de223f05e36f1e6b05182c52af057c2fb7f99",
+      "configs/model.yaml": "41d0a14d83cf2d2ba2b29d7a807e75c8c98f38ecfde9c410b4979dc0a2486398",
+      "configs/training.yaml": "375afdaee1e401ac78f21d60a14dc9217c8cda80879a740fb5450c9e4abb3cdc",
+      "results/training_history.csv": "42ced9ae42235f390c11fd9e13ec7e278d3103a5789d17543c4d85e460e6f9cb"
+    },
+    "input_hashes_after": {
+      "data/processed/splits/test.csv": "30ffd8202cb4608df106b4eebc215c9aa8967cbca088c82ca155bf2b0a7ba922",
+      "data/processed/tokenized_test.jsonl": "60cfade070d8bc92dd915a76c2969086b613cb2cd04fb89526215acb01c7d780",
+      "data/processed/vocab_en.json": "faaa794511c6c09425403b4a7203a3af43ae91ac3de8f50eb4d4c7a9367aef9f",
+      "data/processed/vocab_ur.json": "a72ee9ad719ed2288bc5d5ec25ae3997edc9f5572900d195caa958caf78e7ffe",
+      "checkpoints/best_model.pt": "0ac812b8e212203e9c8ee78ce836eab5b3c9ceb67fb05d320f0049fd77388dcd",
+      "checkpoints/last_model.pt": "329ff6744bce0460d8fef2f1e03de223f05e36f1e6b05182c52af057c2fb7f99",
+      "configs/model.yaml": "41d0a14d83cf2d2ba2b29d7a807e75c8c98f38ecfde9c410b4979dc0a2486398",
+      "configs/training.yaml": "375afdaee1e401ac78f21d60a14dc9217c8cda80879a740fb5450c9e4abb3cdc",
+      "results/training_history.csv": "42ced9ae42235f390c11fd9e13ec7e278d3103a5789d17543c4d85e460e6f9cb"
+    },
+    "bleu_chrf_reproducible": true,
+    "special_token_strings_in_displayed_predictions": 0,
+    "reserved_ids_excluded_from_displayed_predictions": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

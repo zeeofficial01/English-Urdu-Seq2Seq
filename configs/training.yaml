@@ -1,0 +1,53 @@
+# Phase 9 training configuration for CPU-only English-to-Urdu Seq2Seq LSTM.
+# Paths are relative to the project root.
+# This configuration intentionally does NOT reference the test set: the test
+# split must not be used during training or model selection.
+
+seed: 42
+device: cpu
+num_threads: 2
+
+data:
+  train_file: data/processed/tokenized_train.jsonl
+  validation_file: data/processed/tokenized_validation.jsonl
+  vocab_en: data/processed/vocab_en.json
+  vocab_ur: data/processed/vocab_ur.json
+  batch_size: 16
+  num_workers: 0
+  shuffle_train: true
+
+special_tokens:
+  pad_id: 0
+  unk_id: 1
+  sos_id: 2
+  eos_id: 3
+
+model:
+  embedding_dim: 128
+  hidden_dim: 256
+  num_layers: 1
+  dropout: 0.1
+  attention: bahdanau
+  attention_dim: 256
+
+training:
+  # First experiment: deliberately only one epoch. Do not increase without
+  # reviewing reports/training_report.md after the first epoch.
+  epochs: 1
+  optimizer: adam
+  learning_rate: 0.001
+  weight_decay: 0.0
+  gradient_clip_norm: 1.0
+  early_stopping_patience: 3
+  teacher_forcing:
+    schedule: linear
+    start_ratio: 1.0
+    end_ratio: 0.5
+    decay_epochs: 10
+  memory_sample_interval_batches: 10
+
+outputs:
+  history_csv: results/training_history.csv
+  loss_plot: results/training_loss.png
+  best_checkpoint: checkpoints/best_model.pt
+  report: reports/training_report.md
